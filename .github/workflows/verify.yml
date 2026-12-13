@@ -1,0 +1,27 @@
+name: Проверка исходников
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - name: Чистая установка из официального registry
+        run: npm ci --registry=https://registry.npmjs.org
+      - name: Тесты
+        run: npm test
+      - name: Типы
+        run: npm run typecheck
+      - name: Сборка
+        run: npm run build
+      - name: Актуальный аудит зависимостей
+        run: npm audit --registry=https://registry.npmjs.org
