@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "module": "ESNext", "moduleResolution": "Bundler" },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "../src/vite-env.d.ts",
+    "../src/domain/**/*.ts"
+  ]
+}
