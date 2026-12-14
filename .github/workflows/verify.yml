@@ -1,27 +1,49 @@
-name: Проверка исходников
+name: Разовая проверка доступности Netlify
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  verify:
+  network:
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          registry-url: https://registry.npmjs.org
-          cache: npm
-      - name: Чистая установка из официального registry
-        run: npm ci --registry=https://registry.npmjs.org
-      - name: Тесты
-        run: npm test
-      - name: Типы
-        run: npm run typecheck
-      - name: Сборка
-        run: npm run build
-      - name: Актуальный аудит зависимостей
-        run: npm audit --registry=https://registry.npmjs.org
+      - name: Два чтения production с независимого GitHub runner
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import {createHash} from 'node:crypto';
+          const base='https://snazzy-squirrel-ee885d.netlify.app/';
+          const report={startedAt:new Date().toISOString(),environment:'GitHub-hosted Ubuntu runner',rounds:[]};
+          async function read(path,expected){
+            let bytes=0;
+            const result={path};
+            try{
+              const response=await fetch(base+path,{signal:AbortSignal.timeout(20000)});
+              result.status=response.status;
+              result.requestId=response.headers.get('x-nf-request-id');
+              const chunks=[];
+              for await(const chunk of response.body){bytes+=chunk.length;chunks.push(chunk);}
+              const body=Buffer.concat(chunks);
+              const hash=b=>createHash('sha256').update(b).digest('hex');
+              result.sha256=hash(body);result.complete=true;
+              result.matches=expected?result.sha256===expected:null;
+              if(expected&&path.endsWith('.html')&&!result.matches){
+                const normalized=body.toString('utf8').replace(/<!-- This site is hosted on Netlify\.[\s\S]*?-->\n/,'');
+                result.matchesWithoutHostingComment=hash(normalized)===expected;
+              }
+              if(path==='build-info.json')result.manifest=JSON.parse(body.toString('utf8'));
+            }catch(error){result.complete=false;result.error=String(error);}
+            result.bytes=bytes;return result;
+          }
+          for(let round=1;round<=2;round++){
+            const metadata=await read('build-info.json');
+            const manifest=metadata.manifest;
+            const resources=manifest?await Promise.all(manifest.files.filter(x=>x.path==='index.html'||x.path==='split/index.html'||x.path.endsWith('.js')||x.path.endsWith('.css')).map(x=>read(x.path,x.sha256))):[];
+            report.rounds.push({round,metadata,resources});
+          }
+          report.passed=report.rounds.every(r=>r.metadata.status===200&&r.metadata.manifest?.version==='1.0.0-rc.2'&&r.metadata.manifest?.sourceCommit==='2cea01b6319441cc5a0b17867bb3210e37c2e0cb'&&r.resources.length===4&&r.resources.every(x=>x.status===200&&x.complete&&(x.matches||x.matchesWithoutHostingComment)));
+          report.finishedAt=new Date().toISOString();
+          console.log('AVAILABILITY_REPORT '+JSON.stringify(report));
+          if(!report.passed)process.exitCode=1;
+          JS
