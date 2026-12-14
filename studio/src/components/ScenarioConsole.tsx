@@ -25,9 +25,7 @@ export function ScenarioConsole({
         <span className="section-label">Пульт возможностей</span>
         <h2>
           Одна гипотеза.
-          <br />
-          {" "}
-          Понятный эффект.
+          <br /> Понятный эффект.
         </h2>
       </div>
       <div
@@ -146,15 +144,28 @@ export function ScenarioConsole({
         </div>
       )}
       {m.error && (
-        <p className="error-message" role="alert">
-          {m.error}
+        <p
+          id="plan-block-reason"
+          className="error-message"
+          role="alert"
+          tabIndex={-1}
+        >
+          {m.error} Исправьте условия гипотезы выше — после этого можно
+          составить план.
         </p>
       )}
       {selected && (
         <button
           className="primary-button create-plan-button"
-          onClick={onCreatePlan}
-          disabled={Boolean(m.error)}
+          onClick={() => {
+            if (m.error) {
+              document.getElementById("plan-block-reason")?.focus();
+              return;
+            }
+            onCreatePlan();
+          }}
+          aria-disabled={Boolean(m.error)}
+          aria-describedby={m.error ? "plan-block-reason" : undefined}
         >
           {m.experiment
             ? "Заменить план этой гипотезой"
