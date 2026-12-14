@@ -1,14 +1,14 @@
 {
-  "version": "1.0.0-rc.2",
-  "sourceCommit": "2cea01b6319441cc5a0b17867bb3210e37c2e0cb",
+  "version": "1.0.0-rc.3",
+  "sourceCommit": "6c661cac3ca3a7b5f92a6e378d4d0491a8351cef",
   "files": [
     {
-      "path": "assets/index-BQNdj2_G.js",
-      "sha256": "db3e526a0af43f0e8b37ab9558dc7121b43e7cd32a68c376d8734f10f950d72e"
+      "path": "assets/index-2sI4FzSf.js",
+      "sha256": "53e9afa2e16d67b5cfd50b24eefa3e7bc11fa3059aa5a41062df69523bd9efaa"
     },
     {
-      "path": "assets/index-BZKNR8Ce.css",
-      "sha256": "a7291e49728bc7c5d1957d95ce57b2f3aebb4e53287259c54934a69768736b02"
+      "path": "assets/index-BTdiK6GK.css",
+      "sha256": "48fab99b60778a3c4a35ec63b00c9dfd9d6a381721be87eb1e8733f79b8e1499"
     },
     {
       "path": "assets/manrope-cyrillic-400-normal-BMzJvInZ.woff2",
@@ -76,7 +76,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "d72f17bcec39e7ef2e87ea07ea999f31df8702936831a6b1cb1970c296a6ae77"
+      "sha256": "8132a83da75cce6747c94d6bf145410778f24feca58b36458e8e1e59f4673976"
     },
     {
       "path": "og-image.png",
@@ -88,7 +88,7 @@
     },
     {
       "path": "split/index.html",
-      "sha256": "10b4b6bbce182f3a32c62e0c11d9fa8f4a1319086849e1b53f9e849243eaca04"
+      "sha256": "26908c56d86dd260c051afbad037e9406fc2aa9f0d2c8be7ca0b97a10885dc00"
     }
   ]
 }
