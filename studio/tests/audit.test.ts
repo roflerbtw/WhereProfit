@@ -5,7 +5,7 @@ import { trialInput } from '../src/application/growth.ts';
 import { calculateFinancials } from '../../src/domain/index.ts';
 function fixture(){
  const s=freshSession('dark');s.base=structuredClone(DEMO);s.hasBusiness=true;s.demo=true;
- s.active={runId:'audit-record',id:'price',baseline:structuredClone(DEMO),parameters:{driver:15000,budget:0,lostOrders:0},createdAt:'2026-12-12T18:00:00.000Z',details:freshDetails(),actual:null,demo:true};return s;
+ s.active={currency:'RUB',runId:'audit-record',id:'price',baseline:structuredClone(DEMO),parameters:{driver:15000,budget:0,lostOrders:0},createdAt:'2026-12-12T18:00:00.000Z',details:freshDetails(),actual:null,demo:true};return s;
 }
 test('import rejects normalized non-existent timestamp dates',()=>{
  const s=fixture();s.active!.createdAt='2026-02-30T18:00:00.000Z';

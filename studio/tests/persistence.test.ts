@@ -28,6 +28,7 @@ function sample() {
   s.demo = false;
   s.screen = "result";
   const r: ExperimentRecord = {
+    currency: "RUB",
     runId: "test-record-1",
     id: "price",
     baseline: copyBusiness(DEMO),
@@ -76,7 +77,7 @@ test("forged stored profit/report is rejected instead of trusted", () => {
   assert.throws(() => parseBackup(JSON.stringify(raw)), /Некорректные данные/);
 });
 test("unknown version and unknown format are rejected", () => {
-  for (const edit of [{ version: 2 }, { format: "some-other-app" }]) {
+  for (const edit of [{ version: 3 }, { format: "some-other-app" }]) {
     const raw = { ...JSON.parse(serializeSession(sample())), ...edit };
     assert.throws(() => parseBackup(JSON.stringify(raw)), /Неизвестный формат/);
   }
