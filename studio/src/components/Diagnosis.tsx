@@ -1,5 +1,6 @@
+import { useCurrency } from "../currency.tsx";
 import type { FinancialModel } from "../model.ts";
-import { money, percentage, SCENARIOS, deltaMoney } from "../model.ts";
+import { percentage, SCENARIOS } from "../model.ts";
 import { diagnoseBusiness } from "../application/diagnosis.ts";
 import type { GrowthId } from "../application/growth.ts";
 import { Icon } from "./Common.tsx";
@@ -10,6 +11,7 @@ export function Diagnosis({
   model: FinancialModel;
   onNext: () => void;
 }) {
+  const { money } = useCurrency();
   const d = diagnoseBusiness(m.base, m.baseReport);
   return (
     <section className="diagnosis-section" aria-labelledby="diagnosis-title">
@@ -25,7 +27,7 @@ export function Diagnosis({
       <dl className="diagnostic-ledger">
         <div>
           <dt>
-            Прибыль с каждого рубля выручки
+            Доля прибыли в выручке
             <small>После указанных расходов и налогов</small>
           </dt>
           <dd>{d.margin === null ? "Нет выручки" : percentage(d.margin)}</dd>
@@ -80,6 +82,7 @@ export function HypothesisComparison({
   model: FinancialModel;
   onSelect: (id: GrowthId) => void;
 }) {
+  const { money, deltaMoney } = useCurrency();
   const names = m.bestIds.map((id) => SCENARIOS.find((s) => s.id === id)!.name);
   return (
     <section className="hypothesis-section" aria-labelledby="comparison-title">

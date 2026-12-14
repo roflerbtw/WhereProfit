@@ -1,4 +1,5 @@
-import { money } from "../model.ts";
+import { useCurrency } from "../currency.tsx";
+
 import { useNumber } from "../motion.ts";
 export function Icon({ name, size = 20 }: { name: string; size?: number }) {
   const paths: Record<string, string> = {
@@ -43,6 +44,7 @@ export function MoneyNumber({
   motion: boolean;
   className?: string;
 }) {
+  const { money } = useCurrency();
   const display = useNumber(value, motion);
   return (
     <strong className={`money-number ${className}`} data-value={value}>

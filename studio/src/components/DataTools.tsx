@@ -1,6 +1,7 @@
+import { useCurrency } from "../currency.tsx";
 import { useEffect, useId, useRef, useState } from "react";
 import type { FinancialModel } from "../model.ts";
-import { money } from "../format.ts";
+
 import {
   parseBackup,
   serializeSession,
@@ -448,6 +449,7 @@ export function DataTools({ model: m }: { model: FinancialModel }) {
   );
 }
 export function ExperimentHistory({ model: m }: { model: FinancialModel }) {
+  const { money } = useCurrency();
   const [request, setRequest] = useState<ConfirmationRequest | null>(null);
   return (
     <section className="history-section">
@@ -481,7 +483,7 @@ export function ExperimentHistory({ model: m }: { model: FinancialModel }) {
                       {record.demo
                         ? "Демонстрационный эксперимент"
                         : "Ваш эксперимент"}{" "}
-                      · {record.createdAt.slice(0, 10)}
+                      · {record.createdAt.slice(0, 10)} · {record.currency}
                     </span>
                     <h2>{e.label}</h2>
                   </div>
@@ -490,15 +492,15 @@ export function ExperimentHistory({ model: m }: { model: FinancialModel }) {
                 <dl>
                   <div>
                     <dt>До</dt>
-                    <dd>{money(e.baselineReport.profitCents)}</dd>
+                    <dd>{money(e.baselineReport.profitCents, record.currency)}</dd>
                   </div>
                   <div>
                     <dt>Прогноз</dt>
-                    <dd>{money(e.forecastReport.profitCents)}</dd>
+                    <dd>{money(e.forecastReport.profitCents, record.currency)}</dd>
                   </div>
                   <div>
                     <dt>Факт</dt>
-                    <dd>{money(valueProfit(a))}</dd>
+                    <dd>{money(valueProfit(a), record.currency)}</dd>
                   </div>
                 </dl>
                 <details>
@@ -561,6 +563,7 @@ function valueProfit(input: BusinessInput) {
   return r.value.profitCents;
 }
 export function PrintReport({ model: m }: { model: FinancialModel }) {
+  const { money, currency } = useCurrency();
   const e = m.experiment,
     base = m.baseReport,
     forecast =
@@ -614,7 +617,7 @@ export function PrintReport({ model: m }: { model: FinancialModel }) {
       </header>
       <table className="result-table">
         <caption>
-          Все суммы в рублях. Бюджеты уже включены в общие расходы.
+          Все суммы — {currency}. Бюджеты уже включены в общие расходы.
         </caption>
         <thead>
           <tr>

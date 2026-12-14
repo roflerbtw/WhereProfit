@@ -1,4 +1,5 @@
-import { SCENARIOS, sliderValue, money, deltaMoney } from "../model.ts";
+import { useCurrency } from "../currency.tsx";
+import { SCENARIOS, sliderValue } from "../model.ts";
 import type { FinancialModel } from "../model.ts";
 import { Icon } from "./Common.tsx";
 export function ScenarioConsole({
@@ -8,6 +9,7 @@ export function ScenarioConsole({
   model: FinancialModel;
   onCreatePlan: () => void;
 }) {
+  const { money, deltaMoney, unit } = useCurrency();
   const selected = SCENARIOS.find((s) => s.id === m.scenario);
   const raw = selected ? m.values[selected.id] : "0";
   const numeric = selected ? sliderValue(selected.id, raw) : 0;
@@ -67,7 +69,7 @@ export function ScenarioConsole({
               aria-describedby="assumption-help"
               maxLength={14}
             />
-            <span>{selected.unit}</span>
+            <span>{selected.unit === "₽" ? unit : selected.unit}</span>
           </div>
           <input
             className="assumption-range"
@@ -82,7 +84,7 @@ export function ScenarioConsole({
           <div className="range-ends">
             <span>0</span>
             <span>
-              {new Intl.NumberFormat("ru-RU").format(upper)} {selected.unit}
+              {new Intl.NumberFormat("ru-RU").format(upper)} {selected.unit === "₽" ? unit : selected.unit}
             </span>
           </div>
           {selected.id === "price" && (
@@ -136,7 +138,7 @@ export function ScenarioConsole({
                   }
                   maxLength={14}
                 />{" "}
-                ₽
+                {unit}
               </span>
             </label>
           }

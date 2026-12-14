@@ -1,3 +1,4 @@
+import { useCurrency } from "../currency.tsx";
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import {
@@ -144,6 +145,7 @@ export function Inputs({
   draft?: Record<string, string> | null;
   onDraftChange?: (values: Record<string, string>) => void;
 }) {
+  const { unit } = useCurrency();
   const [localValues, setLocalValues] = useState(() => {
     const initial = initialValues(input);
     return mode === "actual" && emptyActual
@@ -294,7 +296,7 @@ export function Inputs({
                       aria-invalid={Boolean(errors[field.key])}
                       aria-describedby={`${field.key}-help`}
                     />
-                    <span>{field.unit}</span>
+                    <span>{field.unit === "₽" ? unit : field.unit}</span>
                   </span>
                   <span
                     id={`${field.key}-help`}
@@ -309,21 +311,17 @@ export function Inputs({
         ))}
       </div>
       <aside className="input-context">
-        <span className="section-label">Цифры за движением</span>
         <h2>
           {mode === "actual" ? (
             "Что получилось на деле?"
           ) : (
-            <>
-              Ясность начинается
-              <br /> с полной картины.
-            </>
+"Данные за один период"
           )}
         </h2>
         <p>
           {mode === "actual"
             ? "Не переносите в факт ожидаемые значения: возьмите цифры из своего учёта. Если затраты отсутствовали, введите 0."
-            : "Заполните показатели и посмотрите, как перестраивается поток. Цифры и черновики автоматически сохраняются в этом браузере."}
+            : "Введите данные своего бизнеса или попробуйте готовый демонстрационный пример."}
         </p>
         <div className="input-caution">
           <Icon name="info" />
@@ -332,11 +330,11 @@ export function Inputs({
             оценка, а не бухгалтерский расчёт.
           </p>
         </div>
-        <button type="button" className="quiet-button" onClick={onReset}>
+        <button type="button" className="secondary-button demo-example-button" onClick={onReset}>
           <Icon name="reset" size={17} />{" "}
           {mode === "actual"
             ? "Вернуться к плану"
-            : "Открыть демо вместо своих цифр"}
+            : "Попробовать на примере"}
         </button>
       </aside>
       <div className="form-actions">

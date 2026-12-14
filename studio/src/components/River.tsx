@@ -1,8 +1,9 @@
+import { useCurrency } from "../currency.tsx";
 import { useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
 import { flowGeometry } from "../geometry.ts";
 import type { FinancialModel } from "../model.ts";
-import { money, percentage } from "../model.ts";
+import { percentage } from "../model.ts";
 import { useMedia } from "../motion.ts";
 import { Icon } from "./Common.tsx";
 const EXPLANATIONS = {
@@ -27,6 +28,7 @@ export function River({
   model: FinancialModel;
   motion: boolean;
 }) {
+  const { money } = useCurrency();
   const geometry = flowGeometry(m.report);
   const [hover, setHover] = useState<string | null>(null);
   const fine = useMedia("(pointer:fine)");

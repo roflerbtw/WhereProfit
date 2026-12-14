@@ -1,6 +1,7 @@
+import { useCurrency } from "../currency.tsx";
 import { useState, useRef } from "react";
 import type { FinancialModel } from "../model.ts";
-import { money, deltaMoney, percentage } from "../model.ts";
+import { percentage } from "../model.ts";
 import { PLAN_STEPS, experimentEndDate } from "../application/experiment.ts";
 import { Icon } from "./Common.tsx";
 export function ExperimentPlan({
@@ -14,6 +15,7 @@ export function ExperimentPlan({
   onResult: () => void;
   onDemoActual: () => void;
 }) {
+  const { money, deltaMoney } = useCurrency();
   const [dateError, setDateError] = useState(false);
   const [pickerHelp, setPickerHelp] = useState<string | null>(null);
   const supportsPicker = "showPicker" in HTMLInputElement.prototype;
@@ -250,6 +252,7 @@ export function ExperimentResult({
   onEdit: () => void;
   onPlan: () => void;
 }) {
+  const { money, deltaMoney } = useCurrency();
   const e = m.experiment!,
     c = m.actualComparison!,
     a = m.actual!;

@@ -38,7 +38,7 @@ export function QuickGuide({ onClose }: { onClose: () => void }) {
         </li>
       </ol>
       <p className="guide-privacy">
-        Анимации можно поставить на паузу — расчёты продолжаются. Данные и сброс
+        Данные сохраняются только в вашем браузере. Экспорт и сброс
         доступны в разделе «Данные и экспорт».
       </p>
       <button className="secondary-button" onClick={onClose}>

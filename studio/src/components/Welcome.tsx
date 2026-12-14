@@ -9,12 +9,13 @@ export function Welcome({
   return (
     <section className="welcome-content">
       <div className="welcome-actions">
+        <p>Введите данные своего бизнеса или попробуйте готовый демонстрационный пример.</p>
         <button className="primary-button" onClick={onStart}>
           Начать с моих цифр
           <Icon name="arrow" />
         </button>
         <button className="secondary-button" onClick={onDemo}>
-          Посмотреть демо
+          Попробовать на примере
         </button>
         <p>
           Без регистрации и передачи финансовых данных. Сессия автоматически
