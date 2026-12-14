@@ -1,0 +1,94 @@
+{
+  "version": "1.0.0-rc.2",
+  "sourceCommit": "2cea01b6319441cc5a0b17867bb3210e37c2e0cb",
+  "files": [
+    {
+      "path": "assets/index-BQNdj2_G.js",
+      "sha256": "db3e526a0af43f0e8b37ab9558dc7121b43e7cd32a68c376d8734f10f950d72e"
+    },
+    {
+      "path": "assets/index-BZKNR8Ce.css",
+      "sha256": "a7291e49728bc7c5d1957d95ce57b2f3aebb4e53287259c54934a69768736b02"
+    },
+    {
+      "path": "assets/manrope-cyrillic-400-normal-BMzJvInZ.woff2",
+      "sha256": "5a987d1484070f1ea54de7c10ebfa4057a18e379361dbe5fd5c4fa4c2d95ef39"
+    },
+    {
+      "path": "assets/manrope-cyrillic-400-normal-Dvx59UGC.woff",
+      "sha256": "377eaffaf00d2fe381870f08f098e3ad266618253c9d4197647b89816784e49c"
+    },
+    {
+      "path": "assets/manrope-cyrillic-600-normal-DvRl3Mj-.woff2",
+      "sha256": "80b86efbef1c9fb66557cc4cc7b6db42db2fd631f1a9b8735f3bbefbb5128799"
+    },
+    {
+      "path": "assets/manrope-cyrillic-600-normal-It4mZcQk.woff",
+      "sha256": "716a12f36cf789e399e0ad0bd205e3d1c66e4de66fe0c7e94a59ab7f007fce89"
+    },
+    {
+      "path": "assets/manrope-cyrillic-800-normal-AvdZ5mAV.woff2",
+      "sha256": "e76a69e66b624abdb84cdda1e96b04417afbfb1f3cb684488a867b29bcb3870c"
+    },
+    {
+      "path": "assets/manrope-cyrillic-800-normal-BuEMjQU-.woff",
+      "sha256": "fad28539e6148e092554064a0eaa3c72d71355e0fcaeddcf6a3407233d6620b3"
+    },
+    {
+      "path": "assets/manrope-latin-400-normal-8tf8FM3T.woff",
+      "sha256": "1bf66c29a29f1b71d507cb97fc138cd130b856ed05b55decd3a2944b413cb636"
+    },
+    {
+      "path": "assets/manrope-latin-400-normal-PaqtzbVb.woff2",
+      "sha256": "849290ef12a2eeb9af5c11924120d11aa4ae8b435ed3347d7fc8bc240c293ca3"
+    },
+    {
+      "path": "assets/manrope-latin-600-normal-4f0koTD-.woff2",
+      "sha256": "f7ac6258da20ab7541939b59851155753d1d24f1b30cbcb949077a3faa3d1593"
+    },
+    {
+      "path": "assets/manrope-latin-600-normal-BqgrALkZ.woff",
+      "sha256": "8d1f509774bca963fa02faf674678ce9244474306361ca2798583fa600346df6"
+    },
+    {
+      "path": "assets/manrope-latin-800-normal-BfWYOv1c.woff2",
+      "sha256": "74c161dbcbce7c3590803cc72dc1f63313c360e13367aba5075a7b7b3818ea49"
+    },
+    {
+      "path": "assets/manrope-latin-800-normal-uHUdIJgA.woff",
+      "sha256": "ce954acb78379d559111a15d29925f3390b69161b2b1365c38b0f19c76991bac"
+    },
+    {
+      "path": "brand-lockup.svg",
+      "sha256": "dd5eb4c2662b7aa2f2368a55afa34a319fb71829dcb90e7c15a606da1b68cfe5"
+    },
+    {
+      "path": "brand-mark-final.svg",
+      "sha256": "64c2439e6210f74c829c67ac9ae51dfa5ad4c3e4ac5adca028ca3298a47f0211"
+    },
+    {
+      "path": "brand-mark-mono.svg",
+      "sha256": "01724b58e8c6b4bf137c584b7321c5a464175a0e7f1c5a44b3bf3b0f12588e9e"
+    },
+    {
+      "path": "brand-mark.svg",
+      "sha256": "c606ef57c1e717f60d9afe050a07819940c4fa5ffe30037d1242e3fadec3fcb6"
+    },
+    {
+      "path": "index.html",
+      "sha256": "d72f17bcec39e7ef2e87ea07ea999f31df8702936831a6b1cb1970c296a6ae77"
+    },
+    {
+      "path": "og-image.png",
+      "sha256": "4e43d9f2de0d1ce84f55199deacda549be9b366e1a24b4a637d745c68517ea31"
+    },
+    {
+      "path": "robots.txt",
+      "sha256": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95"
+    },
+    {
+      "path": "split/index.html",
+      "sha256": "10b4b6bbce182f3a32c62e0c11d9fa8f4a1319086849e1b53f9e849243eaca04"
+    }
+  ]
+}
