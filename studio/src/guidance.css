@@ -1,0 +1,179 @@
+/* Small explanations within the approved composition. No new visual system. */
+.header-tools .labelled-tool {
+  display: inline-flex;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: 24px;
+  font-size: 12px;
+}
+.guide-trigger {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  min-height: 44px;
+  padding: 8px;
+  font-size: 12px;
+}
+.quick-guide {
+  margin: 20px 0 32px;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 8px 26px 26px 8px;
+}
+.quick-guide h2 {
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.3;
+  margin: 10px 0;
+}
+.quick-guide p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 80ch;
+}
+.quick-guide ol {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.quick-guide li {
+  display: grid;
+  gap: 9px;
+  align-content: start;
+}
+.quick-guide strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.quick-guide li span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.quick-guide .secondary-button {
+  margin-top: 16px;
+}
+.stage-hint,
+.utility-hint {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 16px 0 26px;
+  max-width: 90ch;
+}
+.utility-hint {
+  padding: 12px 16px;
+  border-left: 2px solid var(--accent);
+  background: var(--surface);
+}
+.date-control {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+.date-control input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.calendar-button {
+  flex: 0 0 52px;
+  width: 52px;
+  min-height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--surface);
+}
+.calendar-button:hover {
+  background: var(--surface-soft);
+}
+.date-control.has-picker input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+.reset-explanation {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 24px;
+}
+.danger-button {
+  border: 1px solid currentColor;
+  padding: 12px 18px;
+  border-radius: 12px;
+  min-height: 48px;
+}
+@media (max-width: 1100px) {
+  .app-header {
+    flex-wrap: wrap;
+  }
+  .header-tools {
+    flex-wrap: wrap;
+  }
+  .quick-guide ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 649px) {
+  .app-header .header-tools {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .header-tools .method-trigger {
+    display: flex;
+  }
+  .header-tools .labelled-tool {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+  .quick-guide ol {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .quick-guide {
+    padding: 20px;
+  }
+  .stage-hint,
+  .utility-hint {
+    font-size: 14px;
+  }
+  .session-toolbar > div {
+    align-items: stretch;
+  }
+  .plan-settings > label {
+    width: 100%;
+  }
+  input[type="date"] {
+    appearance: none;
+    -webkit-appearance: none;
+    text-align: left;
+    min-height: 52px;
+  }
+  input[type="date"]::-webkit-date-and-time-value {
+    text-align: left;
+  }
+}
+@media print {
+  .quick-guide,
+  .stage-hint,
+  .utility-hint {
+    display: none !important;
+  }
+}
+
+.plan-settings .date-field {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
+}
+.labelled-tool[aria-pressed="true"] {
+  background: var(--surface-soft);
+}

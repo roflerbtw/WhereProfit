@@ -10,6 +10,7 @@ import { App } from "./App.tsx";
 import "./styles.css";
 import "./journey.css";
 import "./data-tools.css";
+import "./guidance.css";
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />

@@ -278,6 +278,10 @@ export function DataTools({ model: m }: { model: FinancialModel }) {
             сохранение. Для переноса используйте резервную копию. Очистка данных
             браузера удалит локальную сессию.
           </p>
+          <div className="reset-explanation">
+            <h3>Начать заново</h3>
+            <p>Сброс удалит цифры, черновики, планы и историю только на этом адресе. Сначала скачайте резервную копию, если данные нужны.</p>
+          </div>
           <div className="tool-actions">
             <button className="secondary-button" onClick={m.persistence.save}>
               Повторить сохранение

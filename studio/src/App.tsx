@@ -8,6 +8,7 @@ import { ScenarioConsole } from "./components/ScenarioConsole.tsx";
 import { Inputs } from "./components/Inputs.tsx";
 import { Method } from "./components/Method.tsx";
 import { Welcome } from "./components/Welcome.tsx";
+import { QuickGuide, GUIDE_KEY, needsGuide } from "./components/QuickGuide.tsx";
 import { Diagnosis, HypothesisComparison } from "./components/Diagnosis.tsx";
 import { ExperimentPlan, ExperimentResult } from "./components/Experiment.tsx";
 import type { GrowthId } from "./application/growth.ts";
@@ -59,6 +60,20 @@ const HEADINGS: Record<Screen, [string, string]> = {
     "Исходная база, зафиксированный прогноз и фактическая прибыль.",
   ],
 };
+const STAGE_HELP: Partial<Record<Screen, string>> = {
+  inputs:
+    "Заполните показатели за один период и нажмите «Получить диагностику». Если затраты отсутствовали, введите 0; мощность можно оставить пустой.",
+  flow: "Нажмите статью потока, чтобы прочитать пояснение. Затем перейдите к гипотезам: сравните, что стоит проверить первым.",
+  scenarios:
+    "Выберите гипотезу, задайте ожидаемое изменение и бюджет. Нажмите «Составить план проверки», чтобы зафиксировать условия.",
+  experiment:
+    "Укажите дату начала и выполняйте шаги плана. После окончания периода внесите реальные показатели; демо позволяет сразу открыть вымышленные факты.",
+  actual:
+    "Введите полные фактические показатели за тот же период. Отметьте подтверждение внизу формы и сравните с прогнозом.",
+  result:
+    "Сравните исходную прибыль, прогноз и факт. Решите, продолжать ли гипотезу; результат периода сам по себе не доказывает её влияние.",
+  data: "Здесь можно скачать резервную копию, перенести её на другое устройство или удалить данные приложения с подтверждением.",
+};
 const NAV = [
   { id: "inputs", label: "Цифры" },
   { id: "flow", label: "Диагностика" },
@@ -76,14 +91,34 @@ export function App() {
 }
 function ProductApp() {
   const model = useFinancialModel();
+  const [guideOpen, setGuideOpen] = useState(needsGuide);
+  const [utilityHint, setUtilityHint] = useState<string | null>(null);
+  function closeGuide() {
+    setGuideOpen(false);
+    requestAnimationFrame(() =>
+      document.getElementById("screen-title")?.focus({ preventScroll: true }),
+    );
+    try {
+      localStorage.setItem(GUIDE_KEY, "seen");
+    } catch {
+      /* Guide remains optional when storage is unavailable. */
+    }
+  }
   const { screen, setScreen, theme, setTheme } = model;
   const [motionOn, setMotion] = useState(true),
     [message, setMessage] = useState<string | null>(null);
-  const [replacement, setReplacement] = useState<ConfirmationRequest | null>(null);
-  function replaceWork(action: () => void, needsConfirmation =
-    Boolean(model.experiment && !model.actual) ||
-    (!model.demo && (model.hasBusiness || Boolean(model.drafts.baseline)))) {
-    if (!needsConfirmation) { action(); return; }
+  const [replacement, setReplacement] = useState<ConfirmationRequest | null>(
+    null,
+  );
+  function replaceWork(
+    action: () => void,
+    needsConfirmation = Boolean(model.experiment && !model.actual) ||
+      (!model.demo && (model.hasBusiness || Boolean(model.drafts.baseline))),
+  ) {
+    if (!needsConfirmation) {
+      action();
+      return;
+    }
     setReplacement({
       title: "Заменить текущую работу?",
       text: "Исходные цифры, черновик или незавершённый план могут быть заменены. Завершённые эксперименты останутся в истории. Если текущая работа нужна отдельно, сначала экспортируйте её в разделе данных.",
@@ -135,11 +170,14 @@ function ProductApp() {
   function createPlan() {
     if (model.scenario === "baseline") return;
     const id = model.scenario;
-    replaceWork(() => {
-      const result = model.createPlan(id);
-      if (result.ok) navigate("experiment");
-      else setMessage(result.issues[0]?.message ?? "Проверьте гипотезу.");
-    }, Boolean(model.experiment && !model.actual));
+    replaceWork(
+      () => {
+        const result = model.createPlan(id);
+        if (result.ok) navigate("experiment");
+        else setMessage(result.issues[0]?.message ?? "Проверьте гипотезу.");
+      },
+      Boolean(model.experiment && !model.actual),
+    );
   }
   function choose(id: GrowthId) {
     model.setScenario(id);
@@ -184,12 +222,24 @@ function ProductApp() {
               type="button"
               key={item.id}
               aria-current={currentNav === item.id ? "page" : undefined}
-              disabled={
-                item.id === "experiment"
-                  ? !model.experiment
-                  : item.id !== "inputs" && !model.hasBusiness
+              title={
+                item.id === "experiment" && !model.experiment
+                  ? "Сначала выберите гипотезу и составьте план"
+                  : undefined
               }
-              onClick={() => navigate(item.id)}
+              onClick={() => {
+                if (item.id !== "inputs" && !model.hasBusiness) {
+                  navigate("inputs");
+                  setUtilityHint(
+                    "Сначала заполните свои цифры и получите диагностику. Для знакомства можно открыть демо на стартовой странице.",
+                  );
+                } else if (item.id === "experiment" && !model.experiment) {
+                  openScenarios();
+                  setUtilityHint(
+                    "Выберите гипотезу, задайте условия и нажмите «Составить план проверки».",
+                  );
+                } else navigate(item.id);
+              }}
             >
               {item.label}
             </button>
@@ -197,7 +247,7 @@ function ProductApp() {
         </nav>
         <div className="header-tools">
           <button
-            className="icon-button"
+            className="icon-button labelled-tool"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             aria-label={
               theme === "dark"
@@ -206,15 +256,39 @@ function ProductApp() {
             }
           >
             <Icon name={theme === "dark" ? "sun" : "moon"} />
+            <span>Тема</span>
           </button>
           <button
-            className="icon-button motion-button"
-            disabled={reduced}
-            onClick={() => setMotion((previous) => !previous)}
-            aria-label={motion ? "Остановить анимации" : "Включить анимации"}
+            className="icon-button motion-button labelled-tool"
+            title="Пауза только анимаций: расчёты и сохранение продолжаются"
+            onClick={() => {
+              if (!reduced) setMotion((previous) => !previous);
+              setUtilityHint(
+                reduced
+                  ? "Анимации отключены настройками вашего устройства. Расчёты и сохранение продолжают работать."
+                  : motion
+                    ? "Анимации на паузе. Расчёты, ввод данных и сохранение продолжают работать."
+                    : "Анимации включены. Они не влияют на финансовые расчёты.",
+              );
+            }}
+            aria-label={
+              reduced
+                ? "Почему анимации отключены"
+                : motion
+                  ? "Остановить анимации"
+                  : "Включить анимации"
+            }
             aria-pressed={!motion}
           >
             <Icon name={motion ? "pause" : "play"} />
+            <span>Анимации</span>
+          </button>
+          <button
+            className="guide-trigger"
+            aria-expanded={guideOpen}
+            onClick={() => (guideOpen ? closeGuide() : setGuideOpen(true))}
+          >
+            Как пользоваться
           </button>
           <button className="method-trigger" onClick={openMethod}>
             Как считаем
@@ -244,6 +318,18 @@ function ProductApp() {
           </span>
           <div>
             <button onClick={() => navigate("data")}>Данные и экспорт</button>
+            <button
+              onClick={() =>
+                setReplacement({
+                  title: "Удалить все данные приложения?",
+                  text: "Будут удалены цифры, черновики, планы, факты, история и тема на этом адресе. Сначала экспортируйте копию в разделе данных, если она нужна. Другие приложения и скачанные файлы останутся.",
+                  label: "Да, удалить данные",
+                  action: () => model.persistence.reset(),
+                })
+              }
+            >
+              Сброс данных
+            </button>
             <button onClick={() => navigate("history")}>
               История ({model.history.length})
             </button>
@@ -317,6 +403,17 @@ function ProductApp() {
             </div>
           )}
         </div>
+        {utilityHint && (
+          <p className="utility-hint" role="status">
+            {utilityHint}
+          </p>
+        )}
+        {guideOpen && screen !== "print" && <QuickGuide onClose={closeGuide} />}
+        {STAGE_HELP[screen] && (
+          <p className="stage-hint" role="note">
+            {STAGE_HELP[screen]}
+          </p>
+        )}
         {model.demo && screen !== "start" && (
           <div className="demo-banner" role="note">
             <Icon name="info" size={18} />
@@ -326,7 +423,9 @@ function ProductApp() {
             </span>
             <button
               className="quiet-button"
-              onClick={() => replaceWork(() => navigate("inputs", model.startOwn))}
+              onClick={() =>
+                replaceWork(() => navigate("inputs", model.startOwn))
+              }
             >
               Ввести свои цифры
             </button>
@@ -339,8 +438,14 @@ function ProductApp() {
         )}
         {screen === "start" && (
           <Welcome
-            onStart={() => replaceWork(() => navigate("inputs", model.startOwn))}
-            onDemo={() => replaceWork(() => navigate("flow", model.reset))}
+            onStart={() => {
+              closeGuide();
+              replaceWork(() => navigate("inputs", model.startOwn));
+            }}
+            onDemo={() => {
+              closeGuide();
+              replaceWork(() => navigate("flow", model.reset));
+            }}
           />
         )}
         {screen === "inputs" && (
@@ -351,7 +456,9 @@ function ProductApp() {
             onDraftChange={(draft) => model.setDraft("baseline", draft)}
             hasExperiment={Boolean(model.experiment)}
             onReset={() => replaceWork(() => navigate("flow", model.reset))}
-            onApply={(input) => replaceWork(() => navigate("flow", () => model.apply(input)))}
+            onApply={(input) =>
+              replaceWork(() => navigate("flow", () => model.apply(input)))
+            }
           />
         )}
         {finance && (
@@ -439,7 +546,10 @@ function ProductApp() {
         </footer>
       </main>
       <Method dialogRef={method} />
-      <Confirmation request={replacement} onClose={() => setReplacement(null)} />
+      <Confirmation
+        request={replacement}
+        onClose={() => setReplacement(null)}
+      />
     </>
   );
 }

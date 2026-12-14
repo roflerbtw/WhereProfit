@@ -15,6 +15,8 @@ export function ExperimentPlan({
   onDemoActual: () => void;
 }) {
   const [dateError, setDateError] = useState(false);
+  const [pickerHelp, setPickerHelp] = useState<string | null>(null);
+  const supportsPicker = "showPicker" in HTMLInputElement.prototype;
   const dateInput = useRef<HTMLInputElement>(null);
   const e = m.experiment!;
   const details = m.planDetails;
@@ -43,29 +45,59 @@ export function ExperimentPlan({
               autoComplete="off"
             />
           </label>
-          <label>
-            Дата начала
-            <input
-              ref={dateInput}
-              name="startDate"
-              type="date"
-              min="1900-01-01"
-              max="2100-12-31"
-              value={details.startDate}
-              onChange={(event) => {
-                change({ startDate: event.target.value });
-                setDateError(false);
-              }}
-              aria-invalid={dateError}
-              aria-describedby="date-help"
-            />
-          </label>
+          <div className="date-field">
+            <label htmlFor="experiment-start-date">Дата начала</label>
+            <div
+              className={`date-control ${supportsPicker ? "has-picker" : ""}`}
+            >
+              <input
+                ref={dateInput}
+                id="experiment-start-date"
+                name="startDate"
+                type="date"
+                min="1900-01-01"
+                max="2100-12-31"
+                value={details.startDate}
+                onChange={(event) => {
+                  change({ startDate: event.target.value });
+                  setDateError(false);
+                  setPickerHelp(null);
+                }}
+                aria-invalid={dateError}
+                aria-describedby="date-help"
+              />
+              {supportsPicker && (
+                <button
+                  type="button"
+                  className="calendar-button"
+                  aria-label="Открыть календарь даты начала"
+                  title="Выбрать дату начала"
+                  onClick={() => {
+                    const input = dateInput.current;
+                    if (!input) return;
+                    input.focus();
+                    try {
+                      input.showPicker?.();
+                    } catch {
+                      setPickerHelp(
+                        "Нажмите на само поле даты или введите дату вручную: браузер не открыл календарь.",
+                      );
+                    }
+                  }}
+                >
+                  <Icon name="calendar" />
+                </button>
+              )}
+            </div>
+          </div>
           <p id="date-help">
             {dateError
               ? "Укажите корректную дату начала от 1900 до 2100 года."
-              : end
-                ? `Проверка за ${e.baseline.periodDays} дней, по ${end.split("-").reverse().join(".")}, включая дату начала.`
-                : "Укажите дату начала проверки."}
+              : pickerHelp
+                ? pickerHelp
+                : end
+                  ? `Проверка за ${e.baseline.periodDays} дней, по ${end.split("-").reverse().join(".")}, включая дату начала.`
+                  : "Укажите дату начала проверки."}
           </p>
         </div>
         <ol className="plan-steps">
@@ -258,9 +290,9 @@ export function ExperimentResult({
             ? "Прогноз по прибыли достигнут."
             : c.baselineProfitDeltaCents === 0
               ? "Прибыль на уровне исходной базы, ниже прогноза."
-            : c.metBaseline
-              ? "Лучше исходной базы, ниже прогноза."
-              : "Прибыль ниже исходной базы."}
+              : c.metBaseline
+                ? "Лучше исходной базы, ниже прогноза."
+                : "Прибыль ниже исходной базы."}
         </h2>
         {c.actual.profitCents < 0 && (
           <p className="caution-copy">

@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 const version = JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
-const site = new URL(process.env.PUBLIC_SITE_URL || "https://gde-pribyl-whereprofit.dzahnuiclk.chatgpt.site/");
+const site = new URL(process.env.PUBLIC_SITE_URL || "https://snazzy-squirrel-ee885d.netlify.app/");
 if(site.protocol !== 'https:' || site.username || site.password || site.search || site.hash)
   throw Error('PUBLIC_SITE_URL must be an HTTPS address without credentials, query or hash.');
 if(!site.pathname.endsWith('/'))site.pathname+='/';
