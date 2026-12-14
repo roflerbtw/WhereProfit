@@ -1,7 +1,7 @@
-export const money = (cents: number) =>
+export const money = (cents: number, currency = "RUB") =>
   new Intl.NumberFormat("ru-RU", {
     style: "currency",
-    currency: "RUB",
+    currency,
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   }).format(cents / 100);

@@ -1,19 +1,19 @@
 /* P3 extends the accepted Flow × Prism composition; no financial geometry here. */
 .result-section .result-verdict > p.caution-copy {
   color: var(--danger);
-  font-size: 14px;
+  font-size: 16.8px;
 }
 .assumption-range {
   min-height: 44px;
 }
 .context-line {
-  font-size: 12px;
+  font-size: 14.4px;
   line-height: 1.6;
   gap: 14px;
   flex-wrap: wrap;
 }
 .app-header nav button {
-  font-size: 13px;
+  font-size: 15.6px;
   min-height: 44px;
   padding-inline: 16px;
 }
@@ -28,7 +28,7 @@
 .scene-caption,
 .view-scenarios .scene-caption,
 .scale-note {
-  font-size: 12px;
+  font-size: 14.4px;
   line-height: 1.7;
 }
 .source-label > span:last-child,
@@ -38,7 +38,7 @@
 .app-footer button,
 .hero-result > span,
 .result-context {
-  font-size: 13px;
+  font-size: 15.6px;
   line-height: 1.75;
 }
 .journey-steps {
@@ -49,7 +49,7 @@
   gap: 28px;
   flex-wrap: wrap;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15.6px;
 }
 .journey-steps li {
   display: flex;
@@ -58,7 +58,7 @@
   min-height: 28px;
 }
 .journey-steps li > span {
-  font-size: 12px;
+  font-size: 14.4px;
   opacity: 1;
 }
 .journey-steps [aria-current="step"] {
@@ -75,7 +75,7 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 12px 18px;
-  font-size: 13px;
+  font-size: 15.6px;
   line-height: 1.7;
   margin-bottom: 28px;
   color: var(--muted);
@@ -94,7 +94,7 @@
   border-radius: 40px;
   padding: 15px 24px;
   min-height: 50px;
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.5;
   transition:
     background 0.2s,
@@ -109,7 +109,7 @@
 }
 .secondary-copy {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.85;
 }
 .welcome-content {
@@ -127,7 +127,7 @@
   max-width: 380px;
 }
 .welcome-actions p {
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.9;
   color: var(--muted);
   margin-top: 5px;
@@ -156,7 +156,7 @@
 .welcome-river > span {
   display: block;
   text-align: right;
-  font-size: 13px;
+  font-size: 15.6px;
   color: var(--muted);
 }
 .welcome-steps {
@@ -171,7 +171,7 @@
 }
 .welcome-steps li > span {
   color: var(--accent);
-  font-size: 13px;
+  font-size: 15.6px;
 }
 .welcome-steps h2 {
   font-size: 24px;
@@ -180,7 +180,7 @@
   font-weight: 600;
 }
 .welcome-steps p {
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.9;
   max-width: 320px;
   color: var(--muted);
@@ -204,7 +204,7 @@
   margin: 16px 0;
 }
 .diagnosis-summary p {
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.9;
   color: var(--muted);
   max-width: 500px;
@@ -227,12 +227,12 @@
   padding-top: 0;
 }
 .diagnostic-ledger dt {
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.65;
 }
 .diagnostic-ledger dt small {
   display: block;
-  font-size: 13px;
+  font-size: 15.6px;
   line-height: 1.8;
   color: var(--muted);
   margin-top: 6px;
@@ -256,7 +256,7 @@
 .diagnostic-warnings li {
   display: flex;
   gap: 12px;
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.8;
   color: var(--muted);
 }
@@ -269,10 +269,10 @@
   font-size: 27px;
 }
 .scenario-buttons button > span {
-  font-size: 14px;
+  font-size: 16.8px;
 }
 .scenario-buttons button small {
-  font-size: 12px;
+  font-size: 14.4px;
   line-height: 1.7;
 }
 .console-adjustment > label,
@@ -281,16 +281,16 @@
 .console-footnote,
 .console-baseline > span,
 .baseline-button {
-  font-size: 13px;
+  font-size: 15.6px;
   line-height: 1.75;
 }
 .campaign-field input {
-  font-size: 16px;
+  font-size: 19.2px;
   min-height: 48px;
 }
 .create-plan-button {
   width: 100%;
-  font-size: 13px;
+  font-size: 15.6px;
   padding: 14px 17px;
   border-radius: 20px;
   gap: 10px;
@@ -334,25 +334,25 @@
   border-top-color: var(--accent);
 }
 .hypothesis-name h3 {
-  font-size: 18px;
+  font-size: 21.6px;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.6;
   margin: 4px 0 10px;
 }
 .row-index {
-  font-size: 12px;
+  font-size: 14.4px;
   color: var(--muted);
 }
 .best-label {
   display: inline-block;
-  font-size: 12px;
+  font-size: 14.4px;
   line-height: 1.65;
   color: var(--accent);
 }
 .comparison-number > span {
   display: block;
-  font-size: 12px;
+  font-size: 14.4px;
   color: var(--muted);
   line-height: 1.7;
   margin-bottom: 8px;
@@ -365,7 +365,7 @@
 }
 .hypothesis-condition > span,
 .hypothesis-condition p {
-  font-size: 13px;
+  font-size: 15.6px;
   line-height: 1.8;
 }
 .hypothesis-condition p {
@@ -373,7 +373,7 @@
   margin-top: 7px;
 }
 .hypothesis-comparison .quiet-button {
-  font-size: 13px;
+  font-size: 15.6px;
   margin: 0;
   gap: 10px;
 }
@@ -383,19 +383,19 @@
 .input-caution p,
 .input-context > p,
 .form-actions > p {
-  font-size: 13px;
+  font-size: 15.6px;
   line-height: 1.8;
 }
 .field > span:first-child {
-  font-size: 14px;
+  font-size: 16.8px;
 }
 .field-input input {
-  font-size: 17px;
+  font-size: 20.4px;
   height: 54px;
   padding-right: 45px;
 }
 .field-input > span {
-  font-size: 13px;
+  font-size: 15.6px;
 }
 .field-input input[readonly] {
   background: var(--surface-soft);
@@ -404,7 +404,7 @@
 .form-introduction {
   grid-column: 1/-1;
   max-width: 850px;
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.9;
   color: var(--muted);
   border-left: 2px solid var(--accent);
@@ -414,7 +414,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.8;
   max-width: 600px;
 }
@@ -458,7 +458,7 @@
 }
 .conditions-detail summary {
   cursor: pointer;
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.8;
   min-height: 44px;
   padding-block: 9px;
@@ -485,7 +485,7 @@
 .plan-notes {
   display: grid;
   gap: 12px;
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.7;
   min-width: 0;
 }
@@ -499,7 +499,7 @@
   background: var(--surface);
   padding: 13px 15px;
   font: inherit;
-  font-size: 16px;
+  font-size: 19.2px;
   color: var(--text);
   min-height: 52px;
 }
@@ -508,7 +508,7 @@
 }
 .plan-settings > p {
   grid-column: 1/-1;
-  font-size: 13px;
+  font-size: 15.6px;
   line-height: 1.8;
   color: var(--muted);
 }
@@ -531,13 +531,13 @@
   padding-top: 7px;
 }
 .plan-steps strong {
-  font-size: 17px;
+  font-size: 20.4px;
   font-weight: 600;
   line-height: 1.7;
 }
 .plan-steps label > span > span {
   display: block;
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.9;
   color: var(--muted);
   margin-top: 8px;
@@ -558,7 +558,7 @@
   margin-top: 26px;
 }
 .plan-next .quiet-button {
-  font-size: 13px;
+  font-size: 15.6px;
 }
 .experiment-summary {
   background: var(--surface);
@@ -578,7 +578,7 @@
   padding-top: 0;
 }
 .experiment-summary dt {
-  font-size: 13px;
+  font-size: 15.6px;
   line-height: 1.8;
   color: var(--muted);
 }
@@ -594,7 +594,7 @@
   font-size: 34px;
 }
 .experiment-summary h3 {
-  font-size: 18px;
+  font-size: 21.6px;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.6;
@@ -615,7 +615,7 @@
   overflow-wrap: anywhere;
 }
 .break-even p {
-  font-size: 13px;
+  font-size: 15.6px;
   line-height: 1.9;
   color: var(--muted);
   margin-top: 12px;
@@ -625,12 +625,12 @@
   margin: 15px 0;
   display: grid;
   gap: 12px;
-  font-size: 13px;
+  font-size: 15.6px;
   line-height: 1.9;
   color: var(--muted);
 }
 .caution-copy {
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.9;
   color: var(--danger);
   margin-top: 20px;
@@ -651,12 +651,12 @@
   table-layout: fixed;
   width: 100%;
   border-collapse: collapse;
-  font-size: 17px;
+  font-size: 20.4px;
   line-height: 1.7;
 }
 .result-table caption {
   text-align: left;
-  font-size: 15px;
+  font-size: 18px;
   color: var(--muted);
   padding-bottom: 18px;
 }
@@ -668,7 +668,7 @@
   overflow-wrap: anywhere;
 }
 .result-table th {
-  font-size: 14px;
+  font-size: 16.8px;
   font-weight: 400;
   color: var(--muted);
 }
@@ -679,7 +679,7 @@
 }
 .result-table th small {
   display: block;
-  font-size: 12px;
+  font-size: 14.4px;
   line-height: 1.9;
   margin-top: 6px;
 }
@@ -702,13 +702,13 @@
   padding-left: 20px;
 }
 .actual-details dt {
-  font-size: 14px;
+  font-size: 16.8px;
   color: var(--muted);
   line-height: 1.8;
 }
 .actual-details dd {
   margin: 12px 0 0;
-  font-size: 18px;
+  font-size: 21.6px;
   line-height: 1.8;
 }
 .result-next {
@@ -729,17 +729,17 @@
   margin-bottom: 12px;
 }
 .result-next p {
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.9;
   color: var(--muted);
   max-width: 700px;
 }
 .method-dialog p {
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.9;
 }
 .method-dialog h3 {
-  font-size: 18px;
+  font-size: 21.6px;
 }
 @media (min-width: 1900px) {
   .main-view {
@@ -755,7 +755,7 @@
 }
 @media (max-width: 1199px) {
   .app-header nav button {
-    font-size: 12px;
+    font-size: 14.4px;
     padding-inline: 13px;
   }
   .experiment-layout {
@@ -830,43 +830,43 @@
   .view-scenarios .destination-share,
   .scene-caption,
   .view-scenarios .scene-caption {
-    font-size: 12px;
+    font-size: 14.4px;
   }
   .app-footer {
-    font-size: 12px;
+    font-size: 14.4px;
   }
 }
 @media (max-width: 649px) {
   .app-header nav button {
-    font-size: 12px;
+    font-size: 14.4px;
     padding: 10px 6px;
   }
   .context-line {
-    font-size: 12px;
+    font-size: 14.4px;
   }
   .journey-steps {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px 20px;
     margin-bottom: 26px;
-    font-size: 12px;
+    font-size: 14.4px;
   }
   .screen-heading {
     margin-bottom: 30px;
   }
   .screen-heading > div > p {
-    font-size: 14px;
+    font-size: 16.8px;
     line-height: 1.9;
   }
   .hero-result > span,
   .result-context {
-    font-size: 13px;
+    font-size: 15.6px;
   }
   .welcome-river {
     height: 220px;
   }
   .welcome-river > span {
-    font-size: 12px;
+    font-size: 14.4px;
   }
   .welcome-steps {
     grid-template-columns: 1fr;
@@ -903,7 +903,7 @@
     align-items: flex-start;
   }
   .diagnostic-ledger dt {
-    font-size: 14px;
+    font-size: 16.8px;
     max-width: 65%;
   }
   .diagnostic-ledger dd {
@@ -911,7 +911,7 @@
     max-width: 45%;
   }
   .diagnostic-ledger dt small {
-    font-size: 12px;
+    font-size: 14.4px;
   }
   .hypothesis-comparison > li {
     grid-template-columns: 1fr 1fr;
@@ -928,7 +928,7 @@
     grid-column: 1/-1;
   }
   .comparison-intro > p:not(.secondary-copy) {
-    font-size: 18px;
+    font-size: 21.6px;
   }
   .form-actions {
     align-items: stretch;
@@ -940,15 +940,15 @@
     gap: 24px;
   }
   .field > span:first-child {
-    font-size: 14px;
+    font-size: 16.8px;
   }
   .field-input input {
     height: 54px;
-    font-size: 17px;
+    font-size: 20.4px;
   }
   .field-hint,
   .field-error {
-    font-size: 13px;
+    font-size: 15.6px;
   }
   .plan-settings {
     grid-template-columns: 1fr;
@@ -973,7 +973,7 @@
     gap: 12px;
   }
   .plan-steps strong {
-    font-size: 16px;
+    font-size: 19.2px;
   }
   .plan-next {
     align-items: stretch;
@@ -989,19 +989,19 @@
   .result-table th,
   .result-table td {
     padding: 18px 5px;
-    font-size: 12px;
+    font-size: 14.4px;
   }
   .result-table th:first-child {
     width: 32%;
   }
   .result-table tbody tr:last-child td {
-    font-size: 18px;
+    font-size: 21.6px;
   }
   .actual-details {
     grid-template-columns: 1fr;
   }
   .result-verdict > p:not(.secondary-copy) {
-    font-size: 18px;
+    font-size: 21.6px;
   }
   .result-next {
     align-items: stretch;
@@ -1016,37 +1016,37 @@
   }
   .app-footer,
   .app-footer button {
-    font-size: 12px;
+    font-size: 14.4px;
   }
 }
 @media (max-width: 359px) {
   .app-header nav button {
-    font-size: 11px;
+    font-size: 13.2px;
     padding-inline: 4px;
   }
   .journey-steps {
     gap: 7px;
-    font-size: 12px;
+    font-size: 14.4px;
   }
   .destination-name,
   .view-scenarios .destination-name,
   .destination-share {
-    font-size: 12px;
+    font-size: 14.4px;
   }
   .destination,
   .view-scenarios .destination {
     padding-inline: 9px;
   }
   .plan-next .primary-button {
-    font-size: 13px;
+    font-size: 15.6px;
     padding-inline: 16px;
   }
   .result-table th,
   .result-table td {
-    font-size: 12px;
+    font-size: 14.4px;
     padding-inline: 3px;
   }
   .result-table tbody tr:last-child td {
-    font-size: 16px;
+    font-size: 19.2px;
   }
 }

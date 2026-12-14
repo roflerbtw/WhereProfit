@@ -1,0 +1,41 @@
+/* Final readability pass within the existing Flow × Prism composition. */
+.app-header { flex-wrap: wrap; }
+.header-tools { flex-wrap: wrap; }
+.header-tools .method-trigger { font-size: 15.6px; min-height: 44px; }
+.currency-control { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14.4px; }
+.currency-control select { min-height: 48px; max-width: 100%; padding: 10px 32px 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--text); font-size: 15px; }
+.session-toolbar { flex-wrap: wrap; gap: 16px; }
+.context-line { flex-wrap: wrap; }
+.context-line > span { min-width: 0; max-width: 100%; white-space: normal; }
+.field-input input { font-size: 22px; min-width: 0; min-height: 52px; padding-right: 64px; }
+.field-input > span { font-size: 16px; font-weight: 800; color: var(--text); }
+.campaign-field > span { font-size: 17px; color: var(--text); font-weight: 600; }
+.campaign-field input { min-height: 48px; }
+.demo-example-button { min-height: 52px; margin-top: 20px; text-align: left; }
+.welcome-actions .secondary-button { border: 1px solid var(--accent); color: var(--text); min-height: 52px; }
+.method-dialog { scrollbar-width: thin; scrollbar-color: var(--accent) var(--surface); }
+.method-dialog::-webkit-scrollbar { width: 10px; }
+.method-dialog::-webkit-scrollbar-track { background: var(--surface); }
+.method-dialog::-webkit-scrollbar-thumb { background: var(--accent); border: 3px solid var(--surface); border-radius: 10px; }
+.method-inner { position: relative; }
+.method-inner h2 { padding-right: 40px; }
+.dialog-close { position: absolute; right: 12px; top: 12px; width: 48px; height: 48px; display: grid; place-items: center; background: var(--surface-soft); color: var(--text); border: 1px solid var(--line); border-radius: 50%; font-size: 32px; line-height: 1; }
+button:focus:not(:focus-visible), [tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
+select:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.method-inner p { font-size: 17px; line-height: 1.8; }
+.flow-legend button, .result-table td { overflow-wrap: anywhere; }
+@media (max-width: 649px) {
+  .currency-control { width: 100%; flex-wrap: wrap; }
+  .currency-control select { flex: 1; min-width: 0; }
+  .app-header nav { max-width: 100%; gap: 2px; }
+  .app-header nav button { padding-left: 10px; padding-right: 10px; }
+  .header-tools { gap: 6px; }
+  .method-inner { padding: 24px; }
+  .method-inner h2 { font-size: 28px; }
+  .field-input input { font-size: 22px; }
+  .hero-result .money-number { font-size: clamp(29px, 8.5vw, 46px); overflow-wrap: anywhere; }
+}
+@media print { .currency-control, .dialog-close { display: none; } }
+@media (max-width: 359px) {
+  .app-header nav button { padding-inline: 6px; }
+}

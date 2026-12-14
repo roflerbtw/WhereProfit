@@ -6,7 +6,7 @@
   border-bottom: 1px solid var(--line);
   margin: -15px 0 30px;
   padding: 0 0 18px;
-  font-size: 13px;
+  font-size: 15.6px;
   line-height: 1.75;
 }
 .session-toolbar > div {
@@ -22,7 +22,7 @@
   padding: 10px 14px;
   border: 1px solid var(--line);
   border-radius: 24px;
-  font-size: 13px;
+  font-size: 15.6px;
 }
 .session-toolbar button:hover {
   border-color: var(--accent);
@@ -59,7 +59,7 @@
 }
 .transfer-section p,
 .public-tools > div > p {
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.9;
   color: var(--muted);
   margin: 16px 0;
@@ -73,11 +73,11 @@
 }
 .tool-actions .quiet-button {
   margin: 0;
-  font-size: 13px;
+  font-size: 15.6px;
 }
 .tool-actions .primary-button,
 .tool-actions .secondary-button {
-  font-size: 14px;
+  font-size: 16.8px;
 }
 .danger-button {
   color: var(--danger);
@@ -113,7 +113,7 @@
   letter-spacing: -0.04em;
 }
 .public-card > p {
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.9;
   color: var(--muted);
 }
@@ -125,7 +125,7 @@
   grid-template-columns: 1fr auto;
   gap: 12px;
   padding: 14px 0;
-  font-size: 14px;
+  font-size: 16.8px;
 }
 .public-card dd {
   margin: 0;
@@ -148,7 +148,7 @@
 .share-link-label {
   display: grid;
   gap: 10px;
-  font-size: 13px;
+  font-size: 15.6px;
   line-height: 1.7;
 }
 .share-link-label input {
@@ -160,13 +160,13 @@
   color: var(--text);
   padding: 12px;
   border-radius: 10px;
-  font-size: 16px;
+  font-size: 19.2px;
 }
 .transfer-notice {
   margin-top: 20px;
   padding: 20px;
   border-left: 2px solid var(--accent);
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
@@ -194,7 +194,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  font-size: 14px;
+  font-size: 16.8px;
   color: var(--muted);
 }
 .history-list h2 {
@@ -214,7 +214,7 @@
 }
 .history-list dt {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16.8px;
   margin-bottom: 12px;
 }
 .history-list dd {
@@ -226,14 +226,14 @@
 .history-list summary {
   cursor: pointer;
   min-height: 44px;
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.8;
   padding: 8px 0;
   color: var(--accent);
 }
 .history-list details p,
 .history-list details li {
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.9;
   color: var(--muted);
 }
@@ -250,7 +250,7 @@
   font-weight: 600;
 }
 .empty-history p {
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.9;
   color: var(--muted);
   margin: 16px 0 25px;
@@ -271,7 +271,7 @@
 .print-report p,
 .print-report li,
 .print-report footer {
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.9;
   color: var(--muted);
 }
@@ -336,7 +336,7 @@
   }
   .session-toolbar button {
     padding-inline: 11px;
-    font-size: 12px;
+    font-size: 14.4px;
   }
   .transfer-section h2,
   .public-tools h2 {

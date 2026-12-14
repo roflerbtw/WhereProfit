@@ -30,6 +30,7 @@ import type {
 } from "./application/session.ts";
 import { useSavedSession } from "./useSavedSession.ts";
 import type { FlowId } from "./geometry.ts";
+import type { Currency } from "./currency.tsx";
 export { money, deltaMoney, percentage } from "./format.ts";
 export { DEMO, EMPTY_BUSINESS };
 export type ScenarioId = "baseline" | GrowthId;
@@ -122,6 +123,12 @@ export function useFinancialModel() {
     return result;
   }
   return {
+    currency: s.currency,
+    changeCurrency: (currency: Currency) => update((p) => ({
+      ...p, currency, base: copyBusiness(EMPTY_BUSINESS), hasBusiness: false,
+      demo: false, scenario: "baseline", values: { ...EMPTY_DRAFT }, active: null,
+      drafts: { baseline: null, actual: null }, screen: "inputs",
+    })),
     base: s.base,
     hasBusiness: s.hasBusiness,
     demo: s.demo,
@@ -164,6 +171,7 @@ export function useFinancialModel() {
       );
       if (result.ok) {
         const active: ExperimentRecord = {
+          currency: s.currency,
           runId: runId(),
           id,
           baseline: copyBusiness(s.base),
@@ -242,6 +250,7 @@ export function useFinancialModel() {
         update((p) => ({
           ...p,
           base: copyBusiness(active.baseline),
+          currency: active.currency,
           hasBusiness: true,
           demo: active.demo,
           scenario: "baseline",

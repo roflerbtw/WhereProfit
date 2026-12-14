@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { useFinancialModel, money, deltaMoney } from "./model.ts";
+import { useFinancialModel } from "./model.ts";
+import { CURRENCIES, CurrencyContext, currencyFormat } from "./currency.tsx";
+import type { Currency } from "./currency.tsx";
 import { useMedia } from "./motion.ts";
 import { Brand, Icon, MoneyNumber } from "./components/Common.tsx";
 import { River } from "./components/River.tsx";
@@ -42,7 +44,7 @@ const HEADINGS: Record<Screen, [string, string]> = {
     "Цифры, которые\nобъясняют бизнес.",
     "Один сопоставимый период. Все доходы, расходы и налоговые допущения.",
   ],
-  flow: ["Следуйте\nза деньгами.", "От цифр к решениям. От решений к прибыли."],
+  flow: ["Следуйте\nза деньгами.", "Посмотрите, сколько остаётся после расходов и налогов."],
   scenarios: [
     "Измените причину.\nУвидьте результат.",
     "Три независимые гипотезы на одной исходной базе.",
@@ -92,7 +94,6 @@ export function App() {
 function ProductApp() {
   const model = useFinancialModel();
   const [guideOpen, setGuideOpen] = useState(needsGuide);
-  const [utilityHint, setUtilityHint] = useState<string | null>(null);
   function closeGuide() {
     setGuideOpen(false);
     requestAnimationFrame(() =>
@@ -105,15 +106,18 @@ function ProductApp() {
     }
   }
   const { screen, setScreen, theme, setTheme } = model;
-  const [motionOn, setMotion] = useState(true),
-    [message, setMessage] = useState<string | null>(null);
+  const { money, deltaMoney } = currencyFormat(model.currency);
+  const [message, setMessage] = useState<string | null>(null);
   const [replacement, setReplacement] = useState<ConfirmationRequest | null>(
     null,
+  );
+  const hasDraft = Object.entries(model.drafts.baseline ?? {}).some(
+    ([key, value]) => key !== "periodDays" && value.trim() !== "" && Number(value.replace(",", ".")) !== 0,
   );
   function replaceWork(
     action: () => void,
     needsConfirmation = Boolean(model.experiment && !model.actual) ||
-      (!model.demo && (model.hasBusiness || Boolean(model.drafts.baseline))),
+      (!model.demo && (model.hasBusiness || hasDraft)),
   ) {
     if (!needsConfirmation) {
       action();
@@ -121,13 +125,13 @@ function ProductApp() {
     }
     setReplacement({
       title: "Заменить текущую работу?",
-      text: "Исходные цифры, черновик или незавершённый план могут быть заменены. Завершённые эксперименты останутся в истории. Если текущая работа нужна отдельно, сначала экспортируйте её в разделе данных.",
-      label: "Продолжить замену",
+      text: "Текущие цифры и план будут заменены. История сохранится. Если нужна копия текущей работы, сначала скачайте её в разделе «Данные и экспорт».",
+      label: "Заменить",
       action,
     });
   }
   const reduced = useMedia("(prefers-reduced-motion:reduce)"),
-    motion = motionOn && !reduced;
+    motion = !reduced;
   const method = useRef<HTMLDialogElement>(null),
     activeTransition = useRef<ViewTransition | null>(null),
     priorScreen = useRef(screen);
@@ -210,7 +214,7 @@ function ProductApp() {
             : 4;
   const finance = screen === "flow" || screen === "scenarios";
   return (
-    <>
+    <CurrencyContext value={model.currency}>
       <a className="skip-link" href="#main">
         Перейти к содержимому
       </a>
@@ -230,12 +234,12 @@ function ProductApp() {
               onClick={() => {
                 if (item.id !== "inputs" && !model.hasBusiness) {
                   navigate("inputs");
-                  setUtilityHint(
+                  setMessage(
                     "Сначала заполните свои цифры и получите диагностику. Для знакомства можно открыть демо на стартовой странице.",
                   );
                 } else if (item.id === "experiment" && !model.experiment) {
                   openScenarios();
-                  setUtilityHint(
+                  setMessage(
                     "Выберите гипотезу, задайте условия и нажмите «Составить план проверки».",
                   );
                 } else navigate(item.id);
@@ -256,32 +260,7 @@ function ProductApp() {
             }
           >
             <Icon name={theme === "dark" ? "sun" : "moon"} />
-            <span>Тема</span>
-          </button>
-          <button
-            className="icon-button motion-button labelled-tool"
-            title="Пауза только анимаций: расчёты и сохранение продолжаются"
-            onClick={() => {
-              if (!reduced) setMotion((previous) => !previous);
-              setUtilityHint(
-                reduced
-                  ? "Анимации отключены настройками вашего устройства. Расчёты и сохранение продолжают работать."
-                  : motion
-                    ? "Анимации на паузе. Расчёты, ввод данных и сохранение продолжают работать."
-                    : "Анимации включены. Они не влияют на финансовые расчёты.",
-              );
-            }}
-            aria-label={
-              reduced
-                ? "Почему анимации отключены"
-                : motion
-                  ? "Остановить анимации"
-                  : "Включить анимации"
-            }
-            aria-pressed={!motion}
-          >
-            <Icon name={motion ? "pause" : "play"} />
-            <span>Анимации</span>
+            <span>{theme === "dark" ? "Светлая тема" : "Тёмная тема"}</span>
           </button>
           <button
             className="guide-trigger"
@@ -303,11 +282,23 @@ function ProductApp() {
             Расчёты на вашем устройстве
           </span>
           <span>
-            {model.demo ? "Демонстрация · вымышленные цифры" : "Бизнес услуг"}
+            {model.demo ? "Демо · вымышленные данные" : "Бизнес услуг"}
             {model.hasBusiness && ` · ${model.base.periodDays} дней`}
           </span>
         </div>
         <div className="session-toolbar">
+          <label className="currency-control">Валюта
+            <select aria-label="Валюта расчётов" value={model.currency} onChange={(event) => {
+              const currency = event.target.value as Currency;
+              if (currency === model.currency) return;
+              const action = () => model.changeCurrency(currency);
+              if (model.hasBusiness || model.experiment || hasDraft) {
+                setReplacement({ title: "Начать расчёт в другой валюте?", text: "Конвертации нет. Текущие цифры и план будут очищены — введите новые суммы в выбранной валюте. История сохранит исходные валюты. При необходимости сначала скачайте копию данных.", label: "Начать новый расчёт", action });
+              } else action();
+            }}>
+              {CURRENCIES.map((item) => <option key={item.code} value={item.code}>{item.code} — {item.label}</option>)}
+            </select>
+          </label>
           <span
             role={
               model.persistence.status.kind === "blocked" ? "alert" : "status"
@@ -356,9 +347,7 @@ function ProductApp() {
         )}
         <div className="screen-heading">
           <div>
-            <span className="section-label">
-              Найди точки роста своего бизнеса.
-            </span>
+            
             <h1 id="screen-title" tabIndex={-1}>
               {title[0].split("\n").map((line, i) => (
                 <span key={line}>
@@ -403,11 +392,6 @@ function ProductApp() {
             </div>
           )}
         </div>
-        {utilityHint && (
-          <p className="utility-hint" role="status">
-            {utilityHint}
-          </p>
-        )}
         {guideOpen && screen !== "print" && <QuickGuide onClose={closeGuide} />}
         {STAGE_HELP[screen] && (
           <p className="stage-hint" role="note">
@@ -418,8 +402,7 @@ function ProductApp() {
           <div className="demo-banner" role="note">
             <Icon name="info" size={18} />
             <span>
-              Демо: вымышленная студия услуг. Можно пройти все этапы и открыть
-              вымышленные факты. Свои данные начинают отдельную диагностику.
+              Демо: вымышленные цифры. Для своей диагностики введите данные бизнеса.
             </span>
             <button
               className="quiet-button"
@@ -457,7 +440,7 @@ function ProductApp() {
             hasExperiment={Boolean(model.experiment)}
             onReset={() => replaceWork(() => navigate("flow", model.reset))}
             onApply={(input) =>
-              replaceWork(() => navigate("flow", () => model.apply(input)))
+              replaceWork(() => navigate("flow", () => model.apply(input)), Boolean(model.experiment && !model.actual))
             }
           />
         )}
@@ -536,7 +519,7 @@ function ProductApp() {
         {screen === "print" && <PrintReport model={model} />}
         <footer className="app-footer">
           <span>
-            Где прибыль? <span>От цифр к решениям.</span>
+            Где прибыль?
           </span>
           <span>Без регистрации · локальное сохранение</span>
           <button onClick={openMethod}>
@@ -550,6 +533,6 @@ function ProductApp() {
         request={replacement}
         onClose={() => setReplacement(null)}
       />
-    </>
+    </CurrencyContext>
   );
 }
