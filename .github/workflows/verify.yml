@@ -1,4 +1,4 @@
-name: Проверка Cloudflare Pages после публикации
+name: Проверка Netlify после публикации
 on:
   workflow_dispatch:
 permissions:
@@ -13,7 +13,7 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import {createHash} from 'node:crypto';
-          const base='https://whereprofit.pages.dev/';
+          const base='https://snazzy-squirrel-ee885d.netlify.app/';
           const report={startedAt:new Date().toISOString(),environment:'GitHub-hosted Ubuntu runner',rounds:[]};
           async function read(path,expected){
             let bytes=0;
@@ -58,7 +58,7 @@ jobs:
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
           const {chromium}=await import(pathToFileURL(process.env.RUNNER_TEMP+'/whereprofit-qa/node_modules/playwright/index.mjs'));
-          const report={startedAt:new Date().toISOString(),origin:'https://whereprofit.pages.dev/',checks:[],requests:[],errors:[]};
+          const report={startedAt:new Date().toISOString(),origin:'https://snazzy-squirrel-ee885d.netlify.app/',checks:[],requests:[],errors:[]};
           let browser;
           try{browser=await chromium.launch({channel:'chrome',headless:true});}catch(error){report.status='NOT AVAILABLE';report.reason=String(error);console.log('SMOKE_REPORT '+JSON.stringify(report));process.exit(0);}
           const ready=(page,screen)=>page.waitForFunction(s=>document.documentElement.dataset.screen===s,screen);
@@ -99,7 +99,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cloudflare-public-smoke
+          name: netlify-public-smoke
           path: public-smoke/
           if-no-files-found: ignore
           retention-days: 7
