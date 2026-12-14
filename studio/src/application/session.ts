@@ -6,6 +6,7 @@ import {
   MAX_ORDERS,
 } from "../../../src/domain/index.ts";
 import type { BusinessInput } from "../../../src/domain/index.ts";
+import type { Currency } from "../currency.tsx";
 import {
   analyzeGrowth,
   copyBusiness,
@@ -40,6 +41,7 @@ export interface PlanDetails {
 }
 export type FormDraft = Record<string, string>;
 export interface ExperimentRecord {
+  currency: Currency;
   runId: string;
   id: GrowthId;
   baseline: BusinessInput;
@@ -50,6 +52,7 @@ export interface ExperimentRecord {
   demo: boolean;
 }
 export interface Session {
+  currency: Currency;
   base: BusinessInput;
   hasBusiness: boolean;
   demo: boolean;
@@ -95,6 +98,7 @@ export const freshDetails = (): PlanDetails => ({
   notes: "",
 });
 export const freshSession = (theme: Theme): Session => ({
+  currency: "RUB",
   base: copyBusiness(EMPTY_BUSINESS),
   hasBusiness: false,
   demo: false,
@@ -232,6 +236,7 @@ function record(v: unknown): ExperimentRecord {
     v,
     [
       "runId",
+      "currency",
       "id",
       "baseline",
       "parameters",
@@ -267,6 +272,7 @@ function record(v: unknown): ExperimentRecord {
   if (id !== "price" && parameters.lostOrders !== 0)
     bad("experiment.lostOrders");
   const normalized: ExperimentRecord = {
+    currency: choice(r.currency, ["RUB", "USD", "EUR", "KZT", "CNY", "BYN"] as const, "experiment.currency"),
     runId,
     id,
     baseline: base,
@@ -317,6 +323,7 @@ export function validateSession(v: unknown): Session {
     v,
     [
       "base",
+      "currency",
       "hasBusiness",
       "demo",
       "scenario",
@@ -352,6 +359,7 @@ export function validateSession(v: unknown): Session {
     bad("незавершённый эксперимент совпадает с записью истории");
   const drafts = obj(s.drafts, ["baseline", "actual"], "drafts");
   const session: Session = {
+    currency: choice(s.currency, ["RUB", "USD", "EUR", "KZT", "CNY", "BYN"] as const, "currency"),
     base: business(s.base, "base"),
     hasBusiness: bool(s.hasBusiness, "hasBusiness"),
     demo: bool(s.demo, "demo"),
@@ -400,7 +408,7 @@ export function validateSession(v: unknown): Session {
     bad("screen");
   if (
     active &&
-    (!session.hasBusiness ||
+    (session.currency !== active.currency || !session.hasBusiness ||
       session.demo !== active.demo ||
       JSON.stringify(session.base) !== JSON.stringify(active.baseline))
   )
@@ -410,7 +418,7 @@ export function validateSession(v: unknown): Session {
 export function serializeSession(session: Session): string {
   return JSON.stringify({
     format: "whereprofit-backup",
-    version: 1,
+    version: 2,
     savedAt: new Date().toISOString(),
     session,
   });
@@ -429,11 +437,23 @@ export function parseBackup(text: string): Session {
     ["format", "version", "savedAt", "session"],
     "файл",
   );
-  if (envelope.format !== "whereprofit-backup" || envelope.version !== 1)
+  if (envelope.format !== "whereprofit-backup" || ![1, 2].includes(envelope.version as number))
     throw Error(
       "Неизвестный формат или версия сохранения. Данные не изменены.",
     );
   iso(envelope.savedAt, "savedAt");
+  if (envelope.version === 1) {
+    // v1 had no currency fields: only a genuine old schema is migrated to RUB.
+    const old = envelope.session;
+    if (!old || typeof old !== "object" || Array.isArray(old) || Object.hasOwn(old, "currency")) bad("legacy session");
+    const legacy = old as Record<string, unknown>;
+    const migrateRecord = (value: unknown) => {
+      if (!value || typeof value !== "object" || Array.isArray(value) || Object.hasOwn(value, "currency")) bad("legacy experiment");
+      return { ...value, currency: "RUB" };
+    };
+    if (!Array.isArray(legacy.history)) bad("legacy history");
+    return validateSession({ ...legacy, currency: "RUB", active: legacy.active === null ? null : migrateRecord(legacy.active), history: legacy.history.map(migrateRecord) });
+  }
   return validateSession(envelope.session);
 }
 export function upsertHistory(
