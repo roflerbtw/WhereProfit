@@ -82,13 +82,13 @@ async function fill(page, fields, actual = false) {
 }
 async function submit(page, screen) {
   await page.locator("button[type=submit]").click();
-  const confirmation=page.getByRole("button", {name:"Продолжить замену",exact:true});
+  const confirmation=page.getByRole("button", {name:"Заменить",exact:true});
   if(await confirmation.isVisible())await confirmation.click();
   await settled(page, screen);
 }
 async function demo(page) {
   await page
-    .getByRole("button", { name: "Посмотреть демо", exact: true })
+    .getByRole("button", { name: "Попробовать на примере", exact: true })
     .click();
   await settled(page, "flow");
 }
@@ -100,7 +100,7 @@ async function scenarios(page) {
 }
 async function plan(page) {
   await page.locator(".create-plan-button").click();
-  const confirmation=page.getByRole("button", {name:"Продолжить замену",exact:true});
+  const confirmation=page.getByRole("button", {name:"Заменить",exact:true});
   if(await confirmation.isVisible())await confirmation.click();
   await settled(page, "experiment");
 }
@@ -599,8 +599,8 @@ try {
     assert.notEqual(during, after);
     await profit(page, 10196000);
   });
-  await check("manual motion switch and idle are finite", async () => {
-    await page.locator(".motion-button").click();
+  await check("reduced motion preference and idle are finite", async () => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.locator("#assumption").fill("150");
     assert.equal(
       await page.evaluate(
@@ -610,7 +610,7 @@ try {
       ),
       0,
     );
-    await page.locator(".motion-button").click();
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.waitForTimeout(900);
     assert.equal(
       await page.evaluate(

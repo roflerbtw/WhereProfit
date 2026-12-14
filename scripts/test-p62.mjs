@@ -155,24 +155,10 @@ try {
         })
         .click();
       await ready(page, "flow");
-      await check(`${name}: pause explains animation-only effect`, async () => {
-        await page
-          .getByRole("button", {
-            name: "Почему анимации отключены",
-            exact: true,
-          })
-          .click();
-        assert.match(
-          await page.locator(".utility-hint").innerText(),
-          /Расчёты и сохранение продолжают/,
-        );
-        assert.equal(
-          await page.locator("html").getAttribute("data-motion"),
-          "off",
-        );
+      await check(`${name}: reduced motion without a pause control`, async () => {
+        assert.equal(await page.locator('.motion-button').count(), 0);
+        assert.equal(await page.locator('html').getAttribute('data-motion'), 'off');
       });
-      await page.locator(".app-header nav button").nth(3).click();
-      await ready(page, "scenarios");
       await check(
         `${name}: plan navigation explains prerequisites and creates plan`,
         async () => {
@@ -277,7 +263,7 @@ try {
         if (variant === "standalone") {
           await ready(page, "start");
           await page
-            .getByRole("button", { name: "Посмотреть демо", exact: true })
+            .getByRole("button", { name: "Попробовать на примере", exact: true })
             .click();
           await ready(page, "flow");
           assert.equal(aborted.length, 0);

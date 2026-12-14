@@ -192,7 +192,7 @@ try {
     assert.equal(await page.locator(".money-number").count(), 0),
   );
   await page
-    .getByRole("button", { name: "Посмотреть демо", exact: true })
+    .getByRole("button", { name: "Попробовать на примере", exact: true })
     .click();
   await ready(page, "flow");
   await page.locator(".header-tools .icon-button").first().click();
@@ -626,7 +626,7 @@ try {
   await page.goto(url);
   await ready(page, "start");
   await page
-    .getByRole("button", { name: "Посмотреть демо", exact: true })
+    .getByRole("button", { name: "Попробовать на примере", exact: true })
     .click();
   await ready(page, "flow");
   await check(
@@ -673,7 +673,7 @@ try {
       /не разрешает/,
     );
     await page
-      .getByRole("button", { name: "Посмотреть демо", exact: true })
+      .getByRole("button", { name: "Попробовать на примере", exact: true })
       .click();
     await ready(page, "flow");
     assert.equal(
@@ -754,7 +754,7 @@ try {
   await page.goto(pathToFileURL(path.resolve("WhereProfit-App.html")).href);
   await ready(page, "start");
   await page
-    .getByRole("button", { name: "Посмотреть демо", exact: true })
+    .getByRole("button", { name: "Попробовать на примере", exact: true })
     .click();
   await ready(page, "flow");
   await stored(page);

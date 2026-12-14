@@ -36,7 +36,7 @@ for(const channel of ['chrome','msedge']){
   const dialog=page.locator('.confirmation-dialog[open]');await dialog.waitFor();
   assert.equal(await dialog.getByRole('button',{name:'Отмена',exact:true}).evaluate(e=>e===document.activeElement),true);
   await page.keyboard.press('Escape');assert.equal((await stored(page)).active.runId,before.active.runId);
-  await page.locator('.create-plan-button').click();await page.getByRole('button',{name:'Продолжить замену',exact:true}).click();await ready(page,'experiment');
+  await page.locator('.create-plan-button').click();await page.getByRole('button',{name:'Заменить',exact:true}).click();await ready(page,'experiment');
   assert.notEqual((await stored(page)).active.runId,before.active.runId);
  });
  await check(`${channel}: switching to demo cannot silently discard entered private data`,async()=>{
@@ -47,7 +47,7 @@ for(const channel of ['chrome','msedge']){
   const s=fixture('history');const second=structuredClone(s.history[0]);second.runId='audit-completed-2';second.baseline.fixedCostsCents+=10000;second.actual.fixedCostsCents+=10000;s.history.push(second);
   await seed(page,s);assert.equal(await page.locator('[data-history-id]').count(),2);
   await page.getByRole('button',{name:'Цифры',exact:true}).click();await ready(page,'inputs');await page.locator('[name=orders]').fill('130');await page.locator('button[type=submit]').click();
-  if(await page.getByRole('button',{name:'Продолжить замену',exact:true}).isVisible())await page.getByRole('button',{name:'Продолжить замену',exact:true}).click();
+  if(await page.getByRole('button',{name:'Заменить',exact:true}).isVisible())await page.getByRole('button',{name:'Заменить',exact:true}).click();
   await ready(page,'flow');await page.reload();await ready(page,'flow');assert.equal((await stored(page)).history.length,2);assert.equal((await stored(page)).base.orders,130);
  });
  await check(`${channel}: notes stay literal text in history and printed report`,async()=>{
@@ -98,7 +98,7 @@ for(const channel of ['chrome','msedge']){
  }
  await context.close();
  const touch=await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:390,height:844},reducedMotion:'reduce'}),tp=await touch.newPage();observe(tp);
- await check(`${channel}: browser touch emulation permits primary path and theme toggle`,async()=>{await tp.goto(server.url);await ready(tp,'start');await tp.getByRole('button',{name:'Посмотреть демо',exact:true}).tap();await ready(tp,'flow');const t=await tp.locator('html').getAttribute('data-theme');await tp.locator('.header-tools .icon-button').first().tap();assert.notEqual(await tp.locator('html').getAttribute('data-theme'),t);await tp.getByRole('button',{name:'Сравнить гипотезы',exact:true}).tap();await ready(tp,'scenarios');});await touch.close();
+ await check(`${channel}: browser touch emulation permits primary path and theme toggle`,async()=>{await tp.goto(server.url);await ready(tp,'start');await tp.getByRole('button',{name:'Попробовать на примере',exact:true}).tap();await ready(tp,'flow');const t=await tp.locator('html').getAttribute('data-theme');await tp.locator('.header-tools .icon-button').first().tap();assert.notEqual(await tp.locator('html').getAttribute('data-theme'),t);await tp.getByRole('button',{name:'Сравнить гипотезы',exact:true}).tap();await ready(tp,'scenarios');});await touch.close();
  if(channel==='chrome'){
   const memoryContext=await browser.newContext({reducedMotion:'reduce'}),mp=await memoryContext.newPage();observe(mp);await seed(mp,fixture('flow'));
   const cdp=await memoryContext.newCDPSession(mp);await cdp.send('Performance.enable');const samples=[];

@@ -15,13 +15,13 @@ try{
   await page.locator('.method-trigger').click();await page.getByRole('button',{name:'Понятно',exact:true}).click();assert.equal(await page.locator('dialog[open]').count(),0);
   await page.locator('.app-footer button').click();await page.keyboard.press('Escape');assert.equal(await page.locator('dialog[open]').count(),0);
  });
- await page.getByRole('button',{name:'Посмотреть демо',exact:true}).click();await page.waitForFunction(()=>document.documentElement.dataset.screen==='flow');
+ await page.getByRole('button',{name:'Попробовать на примере',exact:true}).click();await page.waitForFunction(()=>document.documentElement.dataset.screen==='flow');
  await check('all four money category buttons select their corresponding explanation',async()=>{
   const buttons=page.getByRole('group',{name:'Статьи денежного потока',exact:true}).getByRole('button');assert.equal(await buttons.count(),4);
   for(let i=0;i<4;i++){await buttons.nth(i).click();assert.equal(await buttons.nth(i).getAttribute('aria-pressed'),'true');}
  });
- await check('manual motion switch and reduced-motion override respond',async()=>{
-  await page.locator('.motion-button').click();assert.equal(await page.locator('html').getAttribute('data-motion'),'off');await page.locator('.motion-button').click();assert.equal(await page.locator('html').getAttribute('data-motion'),'on');await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>document.documentElement.dataset.motion==='off');assert.equal(await page.locator('.motion-button').isDisabled(),true);
+ await check('system reduced-motion preference controls animations without a manual button',async()=>{
+  assert.equal(await page.locator('.motion-button').count(),0);await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>document.documentElement.dataset.motion==='off');await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForFunction(()=>document.documentElement.dataset.motion==='on');
  });
  await check('print return and empty history primary action navigate correctly',async()=>{
   await page.getByRole('button',{name:'Печать / PDF',exact:true}).click();await page.getByRole('button',{name:'Вернуться к данным',exact:true}).click();await page.waitForFunction(()=>document.documentElement.dataset.screen==='data');
